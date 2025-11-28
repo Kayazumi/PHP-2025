@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Category extends Model
+{
+    protected $table = 'categories';
+    protected $primaryKey = 'category_id';
+
+    protected $fillable = [
+        'category_name',
+        'description',
+        'slug',
+        'parent_id',
+        'is_active',
+        'display_order',
+    ];
+
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class, 'category_id', 'category_id')
+            ->where('is_active', true);
+    }
+}
